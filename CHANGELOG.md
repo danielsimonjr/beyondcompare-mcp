@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Security
+
+- Lockfile refresh clears the high and critical advisories reported by `bun audit` (12 packages incl. cross-spawn, fast-uri, proxy-addr, vite, zod). No dependency range and no source file changed.
+
 ### Fixed
 
 - **Removed the dead root `bun` Dependabot entry.** No dependency-update ecosystem works on a
