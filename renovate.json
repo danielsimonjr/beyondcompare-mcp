@@ -6,13 +6,12 @@
   ],
   "extends": ["config:recommended"],
   "timezone": "America/Chicago",
-  "schedule": ["before 8am on monday"],
   "prHourlyLimit": 1,
   "prConcurrentLimit": 1,
   "github-actions": { "enabled": false },
   "lockFileMaintenance": {
     "enabled": true,
-    "schedule": ["before 8am on monday"]
+    "schedule": ["at any time"]
   },
   "vulnerabilityAlerts": {
     "enabled": true,
