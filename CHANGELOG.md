@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- **`renovate.json`: self-hosted Renovate config.** Renovate opens dependency-update pull requests that the bun-managed root could not get from Dependabot (see the entry under Fixed). The config sets no day or hour limit: the start time of the Renovate run is the only schedule. At most one pull request is open, and at most one new pull request opens per hour. Non-major `devDependencies` updates form one group. Lock file maintenance is on, with no day or hour limit, because Renovate does not read versions from `bun.lock`. Security alerts open pull requests at any time. The `github-actions` manager is off (Dependabot owns it), and `engines` and `packageManager` are never bumped.
+
 ### Security
 
 - Lockfile refresh clears the high and critical advisories reported by `bun audit` (12 packages incl. cross-spawn, fast-uri, proxy-addr, vite, zod). No dependency range and no source file changed.

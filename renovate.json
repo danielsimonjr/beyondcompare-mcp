@@ -1,0 +1,33 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "description": [
+    "Self-hosted Renovate config. GitHub Actions updates stay with Dependabot (see .github/dependabot.yml).",
+    "Renovate does not read versions from bun.lock, so lockFileMaintenance is the only path for in-range and transitive updates."
+  ],
+  "extends": ["config:recommended"],
+  "timezone": "America/Chicago",
+  "prHourlyLimit": 1,
+  "prConcurrentLimit": 1,
+  "github-actions": { "enabled": false },
+  "lockFileMaintenance": {
+    "enabled": true,
+    "schedule": ["at any time"]
+  },
+  "vulnerabilityAlerts": {
+    "enabled": true,
+    "schedule": []
+  },
+  "packageRules": [
+    {
+      "description": "Group non-major dev dependencies into one PR",
+      "matchDepTypes": ["devDependencies"],
+      "matchUpdateTypes": ["minor", "patch"],
+      "groupName": "dev dependencies"
+    },
+    {
+      "description": "Do not bump engines or the packageManager pin automatically",
+      "matchDepTypes": ["engines", "packageManager"],
+      "enabled": false
+    }
+  ]
+}
